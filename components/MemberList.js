@@ -1,0 +1,9 @@
+'use client';
+import {useState} from 'react';
+import {Search,ChevronRight,UserRound} from 'lucide-react';
+import {normalized} from '../lib/model.mjs';
+export default function MemberList({records,stateOf,policy,onOpen}){
+ const [search,setSearch]=useState(''),[filter,setFilter]=useState('Todos');
+ const members=[...new Map(records.map(r=>[r.memberId,r])).values()].filter(m=>normalized(m.name+' '+m.phone).includes(normalized(search))&&(filter==='Todos'||filter==='Banidos'&&stateOf(m).banned||filter==='No limite'&&stateOf(m).reached&&!stateOf(m).banned));
+ return <section className="table-card"><div className="table-head"><div><h2>Membros registrados</h2><p>Abra a ficha para gerenciar dados e decisões de moderação.</p></div></div><div className="toolbar"><div className="search"><Search size={18}/><input placeholder="Pesquisar nome ou telefone…" value={search} onChange={e=>setSearch(e.target.value)}/></div><div className="filters"><select aria-label="Situação" value={filter} onChange={e=>setFilter(e.target.value)}><option>Todos</option><option>Banidos</option>{policy.enabled&&<option>No limite</option>}</select></div></div><div className="member-list">{members.map(m=>{const state=stateOf(m);return <button className="member-list-row" key={m.memberId} onClick={()=>onOpen(m.memberId)}><span className="avatar"><UserRound size={18}/></span><span className="member-list-name"><b>{m.name}</b><small>Final {m.phone.slice(-4)}</small></span><span className="strike-chip">{state.count}{policy.enabled?'/'+policy.limit:''} strikes</span><span className={'pill '+(state.banned?'ban':state.reached?'warn':'neutral')}>{state.banned?'Banido':state.reached?'No limite':'Sem banimento'}</span><ChevronRight size={17}/></button>})}{!members.length&&<p className="empty">Nenhum membro encontrado.</p>}</div><div className="table-footer">{members.length} membro(s)</div></section>;
+}
