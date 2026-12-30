@@ -18,7 +18,11 @@ O sistema organiza o trabalho humano de moderação. Não se conecta ao WhatsApp
 
 ## Teste rápido
 
+Use Node.js 24 e npm. Para experimentar sem credenciais, clone o projeto e execute:
+
 ```bash
+git clone https://github.com/Jose-Herbert-13/noxvigia.git
+cd noxvigia
 npm ci
 npm run dev
 ```
@@ -74,9 +78,23 @@ Se usar os campos separados, mantenha a chave privada entre aspas e as quebras d
 
 Após reiniciar, entre com Google e crie uma comunidade. A aplicação solicita autorização adicional para criar e compartilhar a planilha. Depois, em **Equipe**, gere um convite específico para um e-mail Google. Envie o link à pessoa; ela deve entrar com a mesma conta para aceitar.
 
+### Uso da aplicação hospedada
+
+1. Clique em **Entrar com Google**. Para ingressar em uma comunidade, abra o convite e entre com o endereço indicado. Aceite em até 48 horas.
+2. Para criar uma comunidade, informe o nome e a plataforma. Autorize o acesso ao Drive com a mesma conta. Mantenha a planilha privada e preserve o acesso da conta de serviço.
+3. Em **Configurações**, ajuste as regras e a política de strikes. Em **Equipe**, escolha o perfil, informe o e-mail e envie o link individual à pessoa convidada.
+4. Cadastre os membros, registre as ocorrências e consulte a ficha de cada pessoa. Restrinja o acesso às evidências na origem. Para corrigir uma ocorrência ou revogar uma punição, abra o histórico do membro.
+5. Aplique as decisões no grupo manualmente. Para retirar o acesso de alguém, remova a pessoa da equipe e cancele convites pendentes.
+
 ### Publicação
 
 Importe este repositório na Vercel, configure as variáveis de ambiente, defina APP_URL com o domínio HTTPS e cadastre esse domínio exato na URI de retorno do Google OAuth. Teste criação, acesso, convite e negação de acesso com contas separadas antes de disponibilizar publicamente. Consulte as políticas e limites dos serviços; o uso sem custo depende dos planos e volumes.
+
+Para a Vercel, use `NOXVIGIA_MODE=sheets` e configure os segredos somente no ambiente de produção. Use a origem HTTPS sem caminho em `APP_URL` e acrescente `/api/auth/callback` à mesma origem no cliente OAuth. Faça um novo deploy após alterar variáveis. Em modo de teste do Google, cadastre os e-mails dos participantes na lista de usuários de teste.
+
+### Validação com contas reais
+
+Use dados fictícios. Crie duas comunidades com proprietários distintos e confira no Drive que cada planilha pertence ao respectivo criador. Registre uma ocorrência na primeira e confirme que a segunda permanece vazia. Abra o link da primeira com a segunda conta e confirme a recusa. Teste um convite com o e-mail errado, depois com o correto. Confirme que o consultor pode ler e recebe recusa ao tentar gravar, que o administrador pode registrar ocorrências e que apenas o proprietário pode alterar regras ou equipe. Remova o convidado e confirme a perda de acesso ao recarregar.
 
 ## Política de strikes
 
