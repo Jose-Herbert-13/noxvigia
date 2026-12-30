@@ -124,7 +124,7 @@ npm test
 npm run build
 ```
 
-CI disponível em `.github/workflows/ci.yml`. Licença a definir pelo autor antes de liberar a reutilização pública do código.
+CI disponível em `.github/workflows/ci.yml`. O código é distribuído sob a [licença MIT](LICENSE). Consulte [SECURITY.md](SECURITY.md) para cuidados antes de colocar dados reais na aplicação.
 
 ## Referências técnicas
 

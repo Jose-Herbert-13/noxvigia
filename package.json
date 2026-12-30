@@ -1,1 +1,23 @@
-{"name":"noxvigia","version":"0.5.0","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start","test":"node --test lib/*.test.mjs"},"dependencies":{"lucide-react":"1.8.0","next":"16.2.4","react":"19.2.4","react-dom":"19.2.4"},"description":"Plataforma multi-comunidade de moderação com Google Planilhas","engines":{"node":">=20.9.0"},"author":"José Herbert Andrade Silva"}
+{
+  "name": "noxvigia",
+  "version": "0.5.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test lib/*.test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "1.8.0",
+    "next": "16.2.4",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "description": "Plataforma multi-comunidade de moderação com Google Planilhas",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "author": "José Herbert Andrade Silva",
+  "license": "MIT"
+}
