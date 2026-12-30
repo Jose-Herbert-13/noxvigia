@@ -2,6 +2,10 @@
 
 Plataforma multi-comunidade para registrar e organizar ações de moderação de grupos. Criada por [José Herbert Andrade Silva](https://github.com/Jose-Herbert-13), com identidade visual inspirada em seu portfólio.
 
+**[Acessar o Noxvigia](https://noxvigia.vercel.app)**
+
+A instância hospedada usa o Google OAuth em modo de teste. O mantenedor precisa incluir cada participante na lista de usuários de teste do Google antes do primeiro acesso. Um convite da equipe concede acesso apenas à comunidade indicada.
+
 ## O que já está no MVP
 
 - Cadastro de comunidades independentes, cada uma com nome, plataforma, regras e planilha própria.
@@ -27,7 +31,7 @@ npm ci
 npm run dev
 ```
 
-Abra http://localhost:3000. A demonstração inclui a comunidade Aurora e permite criar comunidades adicionais, com seus registros separados no navegador. Na comunidade Aurora, a política de 2 strikes está ativa: registre outra infração para Lucas M. (final 1042) para testar. Convites reais e sincronização precisam do modo Google. Não use dados reais no modo demonstração.
+Abra http://localhost:3000. Para desenvolver com dados compartilhados, configure uma instância própria seguindo as etapas abaixo. A demonstração inclui a comunidade Aurora e permite criar comunidades adicionais, com seus registros separados no navegador. Na comunidade Aurora, a política de 2 strikes está ativa: registre outra infração para Lucas M. (final 1042) para testar. Convites reais e sincronização precisam do modo Google. Não use dados reais no modo demonstração.
 
 ## Arquitetura (sem banco de dados dedicado)
 
@@ -88,7 +92,7 @@ Após reiniciar, entre com Google e crie uma comunidade. A aplicação solicita 
 
 ### Publicação
 
-Importe este repositório na Vercel, configure as variáveis de ambiente, defina APP_URL com o domínio HTTPS e cadastre esse domínio exato na URI de retorno do Google OAuth. Teste criação, acesso, convite e negação de acesso com contas separadas antes de disponibilizar publicamente. Consulte as políticas e limites dos serviços; o uso sem custo depende dos planos e volumes.
+Importe este repositório na Vercel ou vincule a pasta local com a CLI da Vercel. Configure as variáveis de ambiente, defina APP_URL com o domínio HTTPS e cadastre esse domínio exato na URI de retorno do Google OAuth. Teste criação, acesso, convite e negação de acesso com contas separadas antes de disponibilizar publicamente. Consulte as políticas e limites dos serviços; o uso sem custo depende dos planos e volumes.
 
 Para a Vercel, use `NOXVIGIA_MODE=sheets` e configure os segredos somente no ambiente de produção. Use a origem HTTPS sem caminho em `APP_URL` e acrescente `/api/auth/callback` à mesma origem no cliente OAuth. Faça um novo deploy após alterar variáveis. Em modo de teste do Google, cadastre os e-mails dos participantes na lista de usuários de teste.
 
@@ -128,7 +132,7 @@ A pessoa que mantém a instância tem acesso técnico à conta de serviço e à 
 
 ## Limites e etapas antes de produção pública
 
-- Esta versão é um MVP: as APIs Google reais ainda precisam ser verificadas com as credenciais do mantenedor. As funções podem falhar se a organização Google bloquear compartilhamento com contas de serviço.
+- A instância hospedada foi testada com login Google, criação de duas planilhas no Drive e registro de uma advertência em uma única comunidade. A validação com contas distintas continua pendente. As funções podem falhar se a organização Google bloquear compartilhamento com contas de serviço.
 - O cadastro central em uma única planilha é adequado a volume pequeno. Não oferece transações: concorrência extrema, falhas entre criação/compartilhamento da planilha e cadastro e cotas precisam de tratamento e monitoramento adicionais. Uma falha de provisionamento pode deixar uma planilha vazia na conta do proprietário.
 - Antes da abertura pública, adote limites de criação/convites por usuário, monitoramento, recuperação de falhas, mecanismos de exclusão e retenção, política de privacidade, revisão de segurança e configuração OAuth adequada ao público.
 - O modo local não faz convites reais, nem sincronização entre navegadores.
